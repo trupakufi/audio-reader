@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Reader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body class="min-h-screen bg-[#24160f] text-[#f5e8d0]">
+    <main class="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+      <div
+        class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-7xl items-stretch"
+      >
+        <section
+          class="audio-shell wood-panel relative grid w-full gap-6 overflow-hidden rounded-3xl p-4 shadow-2xl sm:p-6 lg:grid-cols-[1.05fr_0.95fr] lg:p-8"
+        >
+          <div class="absolute inset-0 pointer-events-none opacity-75"></div>
+
+          <article
+            class="relative overflow-hidden rounded-3xl border border-[#8c6c46]/60 bg-gradient-to-br from-[#4d301f] via-[#6a4328] to-[#2f1d14] p-5 shadow-lg sm:p-6"
+          >
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.35em] text-[#d1b27c]">
+                  Vintage Audio Player
+                </p>
+                <h1
+                  class="mt-2 text-3xl font-black tracking-tight text-[#f4e2bf] sm:text-4xl"
+                >
+                  Audio Reader
+                </h1>
+                <p class="mt-2 max-w-xl text-sm leading-6 text-[#f4e2bf]/80">
+                  Escolhe uma pasta local, carrega as faixas suportadas e
+                  controla a reprodução com um painel inspirado em rádio antigo.
+                </p>
+              </div>
+
+              <label
+                class="group inline-flex cursor-pointer items-center gap-3 rounded-xl border border-[#c7a66d]/70 bg-[#7c5434] px-4 py-3 text-sm font-semibold text-[#f9edcf] shadow-md transition hover:-translate-y-0.5 hover:bg-[#8a5f3b]"
+              >
+                <span class="icon-chip">⟡</span>
+                <span>Escolher Pasta</span>
+                <input
+                  id="folderInput"
+                  type="file"
+                  webkitdirectory
+                  directory
+                  multiple
+                  class="hidden"
+                />
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div
+                class="now-playing rounded-2xl border border-[#b88c52]/50 bg-[#f4e3bf] px-4 py-4 text-[#4b2b17] shadow-inner"
+              >
+                <p
+                  class="text-xs font-semibold uppercase tracking-[0.3em] text-[#8d6231]"
+                >
+                  Agora a tocar
+                </p>
+                <h2 id="nowPlayingTitle" class="mt-2 text-2xl font-bold">
+                  Nenhuma faixa selecionada
+                </h2>
+                <p id="nowPlayingMeta" class="mt-1 text-sm text-[#6e4b2b]">
+                  Escolhe uma pasta para começar.
+                </p>
+              </div>
+
+              <div class="controls-grid flex flex-wrap gap-3">
+                <button
+                  id="prevBtn"
+                  class="control-btn"
+                  type="button"
+                  aria-label="Faixa anterior"
+                >
+                  ⟸
+                </button>
+                <button
+                  id="playBtn"
+                  class="control-btn control-btn-primary"
+                  type="button"
+                  aria-label="Reproduzir"
+                >
+                  ▶
+                </button>
+                <button
+                  id="pauseBtn"
+                  class="control-btn"
+                  type="button"
+                  aria-label="Pausar"
+                >
+                  ⏸
+                </button>
+                <button
+                  id="stopBtn"
+                  class="control-btn"
+                  type="button"
+                  aria-label="Parar"
+                >
+                  ■
+                </button>
+                <button
+                  id="nextBtn"
+                  class="control-btn"
+                  type="button"
+                  aria-label="Faixa seguinte"
+                >
+                  ⟹
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="mt-6 rounded-2xl border border-[#a97f4e]/60 bg-[#3a2417]/70 p-4 shadow-inner"
+            >
+              <div
+                class="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#e2c89c]"
+              >
+                <span>Tempo</span>
+                <span id="timeLabel">00:00 / 00:00</span>
+              </div>
+
+              <div
+                id="progressTrack"
+                class="progress-track mt-3 cursor-pointer"
+                role="slider"
+                aria-label="Linha de progresso"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="progressFill" class="progress-fill"></div>
+                <div id="progressThumb" class="progress-thumb"></div>
+              </div>
+
+              <div
+                class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div class="flex items-center gap-3 text-sm text-[#e7d4b5]">
+                  <span
+                    class="font-semibold uppercase tracking-[0.2em] text-[#d6b98b]"
+                    >Volume</span
+                  >
+                  <input
+                    id="volumeSlider"
+                    class="volume-slider"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.8"
+                    aria-label="Volume"
+                  />
+                </div>
+                <div class="text-xs uppercase tracking-[0.2em] text-[#c4aa79]">
+                  Áudio local via
+                  <code class="rounded bg-[#5b3925] px-2 py-1 text-[#f6e4c2]"
+                    >URL.createObjectURL</code
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside
+            class="relative flex min-h-[28rem] flex-col overflow-hidden rounded-3xl border border-[#8f6b46]/50 bg-[#1f130d]/70 p-5 shadow-lg sm:p-6"
+          >
+            <div class="mb-4 flex items-end justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.35em] text-[#d9bc86]">
+                  Playlist
+                </p>
+                <h3 class="mt-2 text-2xl font-bold text-[#f5e8d0]">
+                  Faixas encontradas
+                </h3>
+              </div>
+              <span
+                id="trackCount"
+                class="rounded-full border border-[#9f7850]/70 bg-[#3b2518] px-3 py-1 text-xs uppercase tracking-[0.2em] text-[#d9bc86]"
+              >
+                0 faixas
+              </span>
+            </div>
+
+            <div
+              id="emptyState"
+              class="empty-state flex flex-1 items-center justify-center rounded-2xl border border-dashed border-[#7f6042] bg-[#2a1a12]/75 p-6 text-center text-[#d1b68b]"
+            >
+              <div>
+                <div
+                  class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-[#c49c63]/70 bg-[#5f3d28] text-2xl text-[#f1ddaf] shadow-md"
+                >
+                  ♫
+                </div>
+                <p class="font-semibold">Nenhuma pasta carregada</p>
+                <p class="mt-2 text-sm leading-6 text-[#b99566]">
+                  Seleciona uma pasta local com ficheiros mp3, wav, ogg, m4a,
+                  aac ou flac.
+                </p>
+              </div>
+            </div>
+
+            <ul
+              id="playlist"
+              class="playlist mt-1 hidden flex-1 space-y-2 overflow-y-auto pr-1"
+            ></ul>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
